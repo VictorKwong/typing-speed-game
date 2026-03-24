@@ -1,26 +1,70 @@
+/* --- Tailwind import --- */
 @import "tailwindcss";
 
+/* --- Soft, eye-friendly colors --- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdf6e3;       /* soft cream background */
+  --foreground: #2e2e2e;       /* dark gray text */
+  --primary: #2563eb;          /* blue accent */
+  --font-sans: 'Arial', 'Helvetica', sans-serif;
+  --line-height: 1.6;
+  --font-size-base: 18px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* --- Dark mode: soft gray/blueish --- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1f2937;     /* soft dark blue-gray */
+    --foreground: #e5e7eb;     /* light gray text */
+    --primary: #60a5fa;        /* light blue accent */
   }
 }
 
+/* --- Body Styling --- */
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  line-height: var(--line-height);
+  font-size: var(--font-size-base);
+  transition: background-color 0.3s, color 0.3s;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Input / Textarea --- */
+input, textarea {
+  background-color: #ffffff;
+  color: #111827;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.5rem;
+  font-size: var(--font-size-base);
+  width: 100%;
+  transition: all 0.2s;
+}
+
+input:focus, textarea:focus {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
+
+/* --- Links / Buttons --- */
+a, button {
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+a:hover, button:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+/* --- Headings --- */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--foreground);
+  line-height: 1.4;
 }
